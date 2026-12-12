@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="GigLens (Opportunity Lens) turns a single photo of a shop into a priced, actionable gig — a bilingual live demo built with vanilla HTML, CSS and JavaScript.">
+<meta name="theme-color" content="#0b0d10">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://giglens.jeffreywoo.ggff.net/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GigLens">
+<meta property="og:url" content="https://giglens.jeffreywoo.ggff.net/">
+<meta property="og:title" content="GigLens · Opportunity Lens">
+<meta property="og:description" content="Point your camera at a shop sign and watch it become a priced, actionable gig. A bilingual interactive demo.">
+<meta property="og:image" content="https://giglens.jeffreywoo.ggff.net/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GigLens · Opportunity Lens">
+<meta name="twitter:description" content="Point your camera at a shop sign and watch it become a priced, actionable gig.">
+<meta name="twitter:image" content="https://giglens.jeffreywoo.ggff.net/assets/img/og-card.png">
+<title>GigLens · Opportunity Lens — สาธิตสด</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="app">
+  <h1 class="sr-only">GigLens — Opportunity Lens</h1>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-th">GigLens</span>
+      <span class="brand-en">แว่นมองเห็นงาน · Opportunity Lens</span>
+    </div>
+    <div class="live"><span class="dot" id="liveDot"></span>Convex · ซิงก์เรียลไทม์</div>
+  </header>
+
+  <main class="stage">
+
+    <!-- ============ PHONE ============ -->
+    <section class="phone">
+      <div class="phone-shell">
+        <div class="phone-screen">
+
+          <div class="phone-status">
+            <span>09:41</span>
+            <span class="rec">ถ่ายสด</span>
+          </div>
+
+          <!-- photo -->
+          <div class="viewfinder" id="viewfinder">
+            <svg class="photo" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="wall" x1="0" y1="0" x2=".7" y2="1">
+                  <stop offset="0" stop-color="#4b4842"/>
+                  <stop offset="1" stop-color="#201e1b"/>
+                </linearGradient>
+                <linearGradient id="board" x1="0" y1="0" x2="1" y2=".5">
+                  <stop offset="0" stop-color="#f0e9d7"/>
+                  <stop offset="1" stop-color="#d5cbb4"/>
+                </linearGradient>
+                <radialGradient id="glow" cx=".28" cy=".12" r=".85">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".18"/>
+                  <stop offset="1" stop-color="#000" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <rect width="400" height="300" fill="url(#wall)"/>
+              <!-- wall texture -->
+              <g stroke="#000" stroke-opacity=".14">
+                <line x1="0" y1="26" x2="400" y2="26"/><line x1="0" y1="58" x2="400" y2="58"/>
+                <line x1="0" y1="90" x2="400" y2="90"/><line x1="0" y1="122" x2="400" y2="122"/>
+                <line x1="0" y1="282" x2="400" y2="282"/>
+                <line x1="70" y1="0" x2="70" y2="26"/><line x1="160" y1="0" x2="160" y2="26"/>
+                <line x1="250" y1="26" x2="250" y2="58"/><line x1="340" y1="0" x2="340" y2="26"/>
+              </g>
+              <rect width="400" height="300" fill="url(#glow)"/>
+
+              <!-- sign board -->
+              <rect x="33" y="40" width="334" height="212" rx="3" fill="#000" opacity=".38" transform="translate(3 6)"/>
+              <rect x="33" y="40" width="334" height="212" rx="3" fill="url(#board)"/>
+
+              <text x="200" y="88" text-anchor="middle" font-family="Georgia,serif" font-size="33"
+                    letter-spacing="2.5" fill="#2b2620">COFFE &amp; TEA</text>
+              <line x1="78" y1="102" x2="322" y2="102" stroke="#2b2620" stroke-opacity=".22"/>
+
+              <text x="70" y="134" font-family="Georgia,serif" font-size="16" fill="#3b352c">Fried Rice ......... 60</text>
+              <text x="70" y="160" font-family="Georgia,serif" font-size="16" fill="#3b352c">Thai Tea .......... 45</text>
+              <text x="70" y="186" font-family="Georgia,serif" font-size="16" fill="#3b352c">Open 7:00 - 17:00</text>
+              <text x="70" y="212" font-family="Georgia,serif" font-size="14" fill="#3b352c" opacity=".82">Tel. 081-xxx-xxxx</text>
+
+              <!-- faded QR -->
+              <g transform="translate(292 196)" opacity=".55">
+                <rect width="48" height="48" fill="#efe8d6" stroke="#5b5346" stroke-width="1.5"/>
+                <g fill="#5b5346">
+                  <rect x="4" y="4" width="13" height="13"/><rect x="31" y="4" width="13" height="13"/>
+                  <rect x="4" y="31" width="13" height="13"/>
+                  <rect x="23" y="23" width="4" height="4"/><rect x="30" y="31" width="3" height="3"/>
+                  <rect x="36" y="26" width="3" height="3"/><rect x="24" y="36" width="3" height="3"/>
+                </g>
+              </g>
+              <rect x="33" y="40" width="334" height="212" fill="#0b0d10" opacity=".16"/>
+            </svg>
+
+            <!-- detection boxes -->
+            <div class="box" style="left:19%;top:16%;width:62%;height:15%">
+              <span class="box-label">สะกดผิด · COFFE → COFFEE</span>
+            </div>
+            <div class="box" style="left:16%;top:40%;width:56%;height:9%">
+              <span class="box-label">อังกฤษไม่ชัด · นักท่องเที่ยวอ่านไม่ออก</span>
+            </div>
+            <div class="box" style="left:70%;top:62%;width:16%;height:20%">
+              <span class="box-label">QR จาง</span>
+            </div>
+
+            <div class="scanline"></div>
+            <div class="scan-status" id="scanStatus" role="status" aria-live="polite" hidden>กำลังอ่านภาพ…</div>
+          </div>
+
+          <!-- shutter -->
+          <div class="shutter" id="shutter">
+            <div class="side">▣</div>
+            <button class="cap" id="shutterBtn" aria-label="ถ่ายรูป"></button>
+            <div class="side">↻</div>
+          </div>
+
+          <!-- result sheet -->
+          <div class="sheet" id="sheet">
+            <div class="sheet-head">
+              <div>
+                <div class="job" id="sheetJob">ออกแบบป้ายใหม่ + ข้อความสองภาษา</div>
+                <div class="price" id="sheetPrice">฿800 – ฿1,500 <span class="src">EXA</span></div>
+              </div>
+              <span class="pill" id="sheetPill">3 จุดปัญหา</span>
+            </div>
+            <div class="progress-mini" id="phoneProgress" hidden>ดำเนินการ 0 / 4</div>
+            <button class="btn primary" id="execBtn">เริ่มทำเลย</button>
+            <div class="btn-row">
+              <button class="btn ghost" id="voiceBtn">🔊 ฟังเสียง</button>
+              <button class="btn ghost" id="laterBtn">ยังไม่พร้อม</button>
+            </div>
+            <button class="link-btn" id="rescanBtn">↻ สแกนอีกครั้ง</button>
+
+            <div class="voice-note" id="voiceNote" hidden>
+              <div class="wave" id="wave">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="th" lang="th">สวัสดีครับ ผมเห็นป้ายร้านมีคำที่พิมพ์ผิด และเมนูภาษาอังกฤษลูกค้าต่างชาติอ่านไม่ค่อยออก ผมช่วยออกแบบป้ายใหม่และทำเมนูสองภาษาให้ได้ครับ ราคาเริ่มต้นแปดร้อยบาทครับ</div>
+              <div class="zh">EN: Hi — I noticed two typos on your sign, and the English menu is hard for tourists to read. I can redo the sign and a bilingual menu, starting at 800 THB.</div>
+            </div>
+          </div>
+
+          <!-- mexty overlay -->
+          <div class="mexty" id="mexty">
+            <div class="mexty-head">
+              โมดูลเตรียมตัว
+              <button id="mextyClose">✕</button>
+            </div>
+            <p class="mexty-sub">ยังไม่พร้อมเข้าร้าน? แยกเรื่องนี้เป็น 3 บทเรียนสั้น 5 นาที แล้วค่อยกลับมา</p>
+            <ul>
+              <li><b>① อ่านใบเสนอราคาป้ายร้าน</b><span>ขนาด · วัสดุ · ระยะเวลา · 3 นาที</span></li>
+              <li><b>② เปิดปากพูดไทยประโยคแรก</b><span>ทักทาย + บอกจุดประสงค์ · ฝึกตาม · 2 นาที</span></li>
+              <li><b>③ เทมเพลตใบเสนอราคาหน้าเดียว</b><span>กรอกตัวเลขส่งเจ้าของร้านได้เลย · 3 นาที</span></li>
+            </ul>
+            <div class="mexty-note">สไตล์ MEXTY · ต้นแบบชั่วคราว เปลี่ยนเป็นโมดูลจริงได้</div>
+          </div>
+
+        </div>
+      </div>
+      <p class="phone-caption">มือถือสาธิต · กดชัตเตอร์เพื่อเริ่ม</p>
+    </section>
+
+    <!-- ============ BIG SCREEN ============ -->
+    <section class="bigscreen" id="bigscreen">
+      <div class="screen-head">
+        <div class="left">
+          จอเวที
+          <span class="tag">· Nimman / Chiang Mai</span>
+        </div>
+        <div class="actions">
+          <button id="historyBtn">ประวัติ <b id="historyCount">0</b></button>
+          <button id="autoBtn">▶ สาธิตอัตโนมัติ</button>
+          <button id="resetBtn">↺ เริ่มใหม่</button>
+        </div>
+      </div>
+
+      <div class="screen-body">
+
+        <!-- map -->
+        <div class="map" id="map">
+          <div class="map-grid"></div>
+          <svg class="roads" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M-30 300 L630 214" stroke="#2b323b" stroke-width="30" fill="none"/>
+            <path d="M-30 300 L630 214" stroke="#3a424d" stroke-width="1.5" stroke-dasharray="11 13" fill="none"/>
+            <path d="M196 -30 L244 430" stroke="#2b323b" stroke-width="22" fill="none"/>
+            <path d="M196 -30 L244 430" stroke="#3a424d" stroke-width="1.2" stroke-dasharray="9 12" fill="none"/>
+            <path d="M-30 96 L630 62" stroke="#232a33" stroke-width="10" fill="none"/>
+            <path d="M430 -30 L470 430" stroke="#232a33" stroke-width="10" fill="none"/>
+          </svg>
+
+          <span class="map-label" style="left:36%;top:26%">Nimmanhaemin Rd.</span>
+          <span class="map-label" style="left:8%;top:74%">Soi 7</span>
+
+          <div class="you">คุณอยู่ที่นี่</div>
+
+          <div class="pins" id="pins"></div>
+
+          <div class="map-empty" id="mapEmpty">รอการสแกนครั้งแรก…</div>
+
+          <div class="sync-toast" id="syncToast" role="status" aria-live="polite">↻ ซิงก์แล้ว</div>
+
+          <div class="legend">
+            <span><i style="background:var(--amber)"></i>โอกาสใหม่</span>
+            <span><i style="background:var(--blue)"></i>กำลังทำ</span>
+            <span><i style="background:var(--green)"></i>ส่งมอบแล้ว</span>
+          </div>
+        </div>
+
+        <!-- board -->
+        <div class="board" id="board">
+
+          <div class="board-empty" id="boardEmpty">
+            ถ่ายรูปหนึ่งรูป<br>
+            การ์ดโอกาสจะปรากฏที่นี่
+            <span>PHOTO → OPPORTUNITY CARD</span>
+          </div>
+
+          <div class="board-content" id="boardContent" hidden>
+
+            <div class="card-head">
+              <div class="thumb">
+                <svg viewBox="0 0 40 40" aria-hidden="true">
+                  <rect width="40" height="40" fill="#3c3a35"/>
+                  <rect x="6" y="8" width="28" height="24" fill="#e9e1cf"/>
+                  <rect x="10" y="14" width="20" height="2" fill="#5b5346"/>
+                  <rect x="10" y="19" width="14" height="1.6" fill="#5b5346" opacity=".7"/>
+                  <rect x="10" y="23" width="17" height="1.6" fill="#5b5346" opacity=".7"/>
+                </svg>
+              </div>
+              <div>
+                <div class="card-title" id="cardName">ร้านกาแฟ · Nimman</div>
+                <div class="card-sub"><span id="cardMeta">ป้ายร้าน + เมนู</span> · ถ่ายเมื่อ <span id="stamp">09:41</span></div>
+              </div>
+              <div class="opp-id" id="oppId">#A17</div>
+            </div>
+
+            <div class="issues" id="issues">
+              <span class="chip warn">สะกดผิด ×2</span>
+              <span class="chip warn">QR จาง</span>
+              <span class="chip">อังกฤษไม่เป็นมิตร</span>
+              <span class="chip">ไม่มีสองภาษา</span>
+            </div>
+
+            <div class="price-row">
+              <div>
+                <div class="label">ราคาตลาด · Exa</div>
+                <div class="num" id="priceNum">฿800 – ฿1,500 <small>/ งาน</small></div>
+              </div>
+              <button class="cite-btn" id="citeToggle">แหล่งอ้างอิง 3 แหล่ง ▾</button>
+            </div>
+
+            <div class="cites" id="cites">
+              <a class="cite" href="https://www.fastwork.co/" target="_blank" rel="noopener noreferrer">
+                <span class="dom">fastwork.co</span>
+                <span class="t">ค่าออกแบบป้ายร้าน · เชียงใหม่</span>
+                <span class="s">ป้ายไวนิล เริ่ม ฿800 / ตร.ม. · 120+ freelancers</span>
+              </a>
+              <a class="cite" href="https://www.fiverr.com/" target="_blank" rel="noopener noreferrer">
+                <span class="dom">fiverr.com</span>
+                <span class="t">I will redesign your restaurant menu</span>
+                <span class="s">Menu redesign · $25–45 · avg. delivery 2 days</span>
+              </a>
+              <a class="cite" href="https://www.upwork.com/" target="_blank" rel="noopener noreferrer">
+                <span class="dom">upwork.com</span>
+                <span class="t">Bilingual signage &amp; menu design (TH/EN)</span>
+                <span class="s">Fixed-price projects · $30–60 · Chiang Mai</span>
+              </a>
+              <div class="cites-note">ตัวอย่างแหล่งอ้างอิง · สำหรับสาธิต เวอร์ชันจริงดึงสดด้วย Exa</div>
+            </div>
+
+            <div class="jobline">
+              <b>ประเภทงาน</b><span id="jobTags"><span class="dot"></span>ออกแบบป้ายใหม่<span class="dot"></span>ข้อความสองภาษา<span class="dot"></span>ประมาณ 2 วัน</span>
+            </div>
+
+            <div id="stepsWrap" hidden>
+              <div class="steps-head">
+                <span>ขั้นตอนดำเนินการ</span>
+                <span id="stepsMeta">0 / 4</span>
+              </div>
+              <ol class="steps" id="steps"></ol>
+              <div class="steps-hint" id="stepsHint">ทุกครั้งที่กด "เสร็จ" ทั้งมือถือและจอใหญ่เปลี่ยนพร้อมกัน — นี่คือเรียลไทม์ของ Convex</div>
+            </div>
+
+            <div class="pitch" id="pitch">
+              <b>ข้อความที่จะส่ง · LINE</b>
+              <span id="pitchText">สวัสดีครับ ผมผ่านมาเห็นป้ายร้านมีคำสะกดผิดสองคำ และเมนูภาษาอังกฤษนักท่องเที่ยวอาจอ่านไม่ค่อยออก ผมรับออกแบบป้ายใหม่และทำเมนูสองภาษา เริ่มต้น 800 บาท ส่งงานภายในสองวัน ถ้าสะดวกผมขอนำตัวอย่างงานมาให้ดูบ่ายนี้นะครับ</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- history overlay -->
+      <div class="history" id="historyPanel">
+        <div class="history-head">
+          <div>
+            <b>ประวัติ</b>
+            <span>บันทึกอัตโนมัติทุกครั้งที่สแกน · <em>บันทึกในเครื่องนี้</em></span>
+          </div>
+          <div class="history-actions">
+            <button id="historyClear">ล้างทั้งหมด</button>
+            <button id="historyClose">✕</button>
+          </div>
+        </div>
+        <div class="history-body">
+          <div class="history-list" id="historyList"></div>
+          <div class="history-empty" id="historyEmpty">
+            ยังไม่มีรายการ<br><span>ถ่ายรูปหนึ่งรูป การ์ดโอกาสจะถูกบันทึกไว้ที่นี่</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="glow" cx=".76" cy="-.1" r="1.1">
+      <stop offset="0" stop-color="#1c222b"/>
+      <stop offset=".6" stop-color="#0b0d10"/>
+    </radialGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd08a"/>
+      <stop offset="1" stop-color="#ffb454"/>
+    </linearGradient>
+    <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M46 0H0V46" fill="none" stroke="#232a33" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".55"/>
+  <rect x="40" y="40" width="1120" height="550" rx="28" fill="#14171c" stroke="#262b33"/>
+
+  <g transform="translate(104 116)">
+    <circle cx="52" cy="52" r="42" fill="none" stroke="url(#amber)" stroke-width="10"/>
+    <circle cx="124" cy="52" r="42" fill="none" stroke="url(#amber)" stroke-width="10" opacity=".5"/>
+    <circle cx="52" cy="52" r="11" fill="#5eead4"/>
+  </g>
+
+  <text x="104" y="300" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="96" font-weight="700" fill="#ece9e3">GigLens</text>
+  <text x="104" y="366" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="34" fill="#ffb454" letter-spacing="4">OPPORTUNITY LENS</text>
+  <text x="104" y="440" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" fill="#8b919c">Point a camera at a shop sign.</text>
+  <text x="104" y="486" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" fill="#8b919c">Get a priced, actionable gig.</text>
+
+  <g transform="translate(780 250)">
+    <rect x="0" y="0" width="290" height="190" rx="18" fill="#0d1014" stroke="#262b33"/>
+    <rect x="28" y="30" width="160" height="10" rx="5" fill="#ffb454" opacity=".9"/>
+    <rect x="28" y="58" width="230" height="8" rx="4" fill="#3a424d"/>
+    <rect x="28" y="80" width="190" height="8" rx="4" fill="#3a424d"/>
+    <rect x="28" y="112" width="96" height="30" rx="8" fill="#ffb45422" stroke="#ffb45466"/>
+    <text x="44" y="133" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" fill="#ffb454">฿800–1,500</text>
+    <circle cx="250" cy="42" r="8" fill="#5eead4"/>
+    <text x="28" y="170" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" fill="#5f6672">SCAN → OPPORTUNITY → ACTION</text>
+  </g>
+</svg>

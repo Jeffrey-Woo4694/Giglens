@@ -1,0 +1,19 @@
+{
+  "name": "GigLens — Opportunity Lens",
+  "short_name": "GigLens",
+  "description": "Turn a photo of a shop into a priced, actionable gig.",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "icons": [
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

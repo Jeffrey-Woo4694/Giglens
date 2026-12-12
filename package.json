@@ -1,0 +1,28 @@
+{
+  "name": "giglens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn a photo of a shop into a priced, actionable gig — a bilingual interactive demo.",
+  "type": "module",
+  "homepage": "https://giglens.jeffreywoo.ggff.net",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jeffrey-Woo4694/Giglens.git"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "giglens",
+    "opportunity-lens",
+    "thai",
+    "demo",
+    "vanilla-js",
+    "computer-vision"
+  ],
+  "license": "MIT"
+}
